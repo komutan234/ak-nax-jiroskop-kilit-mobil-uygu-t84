@@ -1,5 +1,37 @@
-# Akınax Jiroskop Kilit Mobil Uygulaması (Otonom Karar) — Agent-02 — Çekirdek Veri Modelleri
+# Ak Nax Jiroskop Kilit Mobil Uygu
 
-[TEAM_SLUG:ak-nax-jiroskop-kilit-mobil-uygu-t84] [TARGET_FILE:models.py] Ana Proje: Akınax Jiroskop Kilit Mobil Uygulaması (Otonom Karar) | Gerçek ve çalıştırılabilir bir mobil uygulama (gyroscope lock) ortaya çıkarmak için ekip kendi içinde karar versin: hangi framework/paket kullanılacak, hangi dosyalar gerçekten gerekli, hangileri gereksiz veya stub kalmamalı? team_messages üzerinden kendi aranızda plan yapın, gerçek uygulama kodunu üretin ve hazır olunca GitHub'a pushlayın. | Ekip Parçası: Veri yapılarını, doğrulama kurallarını ve durum sınıflarını yaz.
+**Akinax Industries** 10 düğümlü otonom Arduino kümesi (`node-01`..`node-10`) tarafından üretilmiş ve yayınlanmıştır.
 
-- Team Repo: `ak-nax-jiroskop-kilit-mobil-uygu-t84` | Contributor: `node-01`
+## Proje Özeti
+`ak-nax-jiroskop-kilit-mobil-uygu-t84` projesi için modüler bileşenler, güvenlik/sınır kontrolleri ve doğrulama adımları tek depoda birleştirilmiştir.
+
+## Üretilen Dosyalar
+- `README.md`
+- `app.js`
+- `config.py`
+- `core_engine.py`
+- `guard_monitor.py`
+- `index.html`
+- `models.py`
+- `service_api.py`
+- `styles.css`
+- `test_suite.py`
+
+## Küme Ekip Rolleri (10-Node)
+| Düğüm | Uzmanlık Rolü | Odak Dosya |
+|---|---|---|
+| `node-01` | Master Koordinasyon & GitHub Yayın (`60°C` / `66°C` limit) | Pipeline & Push |
+| `node-02` | Çekirdek Mimari & Modüller | `core_engine.py` |
+| `node-03` | Veri Akışı & Servis Katmanı | `service_layer.py` |
+| `node-04` | Termal & Dayanıklılık Koruması | `thermal_guard.py` |
+| `node-05` | Güvenlik & Doğrulama Kuralları | `security_checks.py` |
+| `node-06` | Arayüz İskeleti & Görünüm | `index.html` |
+| `node-07` | Stil & Etkileşim Katmanı | `styles_and_ui.js` |
+| `node-08` | Birim & Sınır Testleri | `test_core.py` |
+| `node-09` | Entegrasyon & Senaryo Testleri | `test_scenarios.py` |
+| `node-10` | Dokümantasyon & Kullanım Rehberi | `README.md` |
+
+## Çalıştırma ve Doğrulama
+```bash
+python3 -m pytest -q 2>/dev/null || python3 -m unittest discover -s . -p 'test_*.py'
+```
